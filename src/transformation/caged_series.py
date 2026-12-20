@@ -61,7 +61,7 @@ def consolidar(sumarios_dir: Path, xlsx_path: Path, ano_xlsx: int = 2023, mes_xl
     from src.ingestion.caged_pdf import parse_sumario
 
     hist = ler_tabela5_xlsx(xlsx_path, ano_xlsx, mes_xlsx)
-    # os XLSX de nov/2023 e dez/2023 completam a série sem ajustes até 2023-12
+    # os XLSX de nov/2023 e dez/2023 completam a sÃ©rie sem ajustes atÃ© 2023-12
     for extra in sorted(xlsx_path.parent.glob("novo_caged_tabelas_2023_1[12].xlsx")):
         ano_e = 2023
         mes_e = 11 if "_11." in extra.name else 12
@@ -90,3 +90,18 @@ def consolidar(sumarios_dir: Path, xlsx_path: Path, ano_xlsx: int = 2023, mes_xl
     df = pd.concat([hist, rec], ignore_index=True)
     df = df.sort_values("competencia").drop_duplicates("competencia", keep="last").reset_index(drop=True)
     return df
+
+
+if __name__ == "__main__":
+    from src.config import MART, RAW_PDF, SUMARIOS
+
+    xlsx = RAW_PDF / "novo_caged_tabelas_2023_10.xlsx"
+    if not xlsx.exists() or not any(SUMARIOS.glob("202[456]_*.pdf")):
+        raise SystemExit(
+            "Brutos do CAGED ausentes. Rode antes: python -m src.ingestion.caged_xlsx "
+            "e python -m src.ingestion.caged_pdf"
+        )
+    df = consolidar(SUMARIOS, xlsx)
+    df.to_parquet(MART / "caged_nacional_mensal.parquet", index=False)
+    df.to_csv(MART / "caged_nacional_mensal.csv", index=False)
+    print(f"caged_nacional_mensal: {len(df)} competÃªncias ({df['competencia'].min()} a {df['competencia'].max()})")

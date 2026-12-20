@@ -112,7 +112,7 @@ def _bloco_de(periodo_txt: str, pages: list[str], *, start: int = 0) -> tuple[di
                 txt += "\n" + pages[j]
             bloco = _bloco_mensal(txt)
             if bloco.get("salario_admissao") is None:
-                # a frase de sal�rio costuma abrir a p�gina seguinte
+                # a frase de salário costuma abrir a página seguinte
                 for j in (i + 1, i + 2, i + 3):
                     if j < len(pages):
                         alt = _bloco_mensal(_limpar(pages[j]))
@@ -192,3 +192,33 @@ def parse_sumario(path: Path) -> dict:
                                       "acum_desligamentos", "m12_saldo", "m12_admissoes",
                                       "m12_desligamentos")},
     }]}
+
+
+# ---------------------------------------------------------------- download
+def baixar_sumarios(force: bool = False) -> list[Path]:
+    """Baixa os Sumários Executivos listados em data/raw/pdf/sumarios/_index*.json.
+
+    Os índices guardam, para cada competência, a URL oficial do MTE e o caminho
+    local do PDF. Só baixa o que ainda não existe (ou tudo, com force=True).
+    """
+    import json
+    import os
+
+    from src.config import ROOT, SUMARIOS
+    from src.ingestion.http import download_if_missing
+
+    force = force or os.getenv("RADAR_FORCE_DOWNLOAD") == "1"
+    baixados = []
+    for indice in sorted(SUMARIOS.glob("_index*.json")):
+        for item in json.loads(indice.read_text(encoding="utf-8")).values():
+            if not isinstance(item, dict) or not item.get("arquivo"):
+                continue  # entradas de navegação do site, sem PDF associado
+            destino = ROOT / item["arquivo"]
+            download_if_missing(item["url"], destino, "MTE/Novo CAGED — Sumário Executivo", force=force)
+            baixados.append(destino)
+    return baixados
+
+
+if __name__ == "__main__":
+    pdfs = baixar_sumarios()
+    print(f"{len(pdfs)} sumários disponíveis em data/raw/pdf/sumarios/")

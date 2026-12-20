@@ -4,12 +4,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
+RAW_PDF = RAW / "pdf"
+SUMARIOS = RAW_PDF / "sumarios"
 STAGING = DATA / "staging"
 MART = DATA / "mart"
 QUALITY = DATA / "quality"
 DOCS = ROOT / "docs"
 
-for _p in (RAW, STAGING, MART, QUALITY, DOCS):
+for _p in (RAW, RAW_PDF, SUMARIOS, STAGING, MART, QUALITY, DOCS):
     _p.mkdir(parents=True, exist_ok=True)
 
 UF_NAMES = {

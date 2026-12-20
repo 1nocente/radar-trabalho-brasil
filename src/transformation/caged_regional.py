@@ -186,10 +186,15 @@ def consolidar(sumarios_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 if __name__ == "__main__":
-    from src.config import MART
-    geo, grp = consolidar(Path("data/raw/pdf/sumarios"))
+    from src.config import MART, SUMARIOS
+
+    if not any(SUMARIOS.glob("202[456]_*.pdf")):
+        raise SystemExit("Sumários do CAGED ausentes. Rode antes: python -m src.ingestion.caged_pdf")
+    geo, grp = consolidar(SUMARIOS)
+    if geo.empty or grp.empty:
+        raise SystemExit("Nenhuma tabela regional/setorial extraída; marts existentes preservados.")
     geo.to_parquet(MART / "caged_regional_mensal.parquet", index=False)
+    geo.to_csv(MART / "caged_regional_mensal.csv", index=False)
     grp.to_parquet(MART / "caged_setorial_mensal.parquet", index=False)
+    grp.to_csv(MART / "caged_setorial_mensal.csv", index=False)
     print("geo", len(geo), "grp", len(grp))
-    print(geo.groupby("competencia")["territorio"].count().tail(10))
-    print(grp.groupby("competencia")["grupamento"].count().tail(10))

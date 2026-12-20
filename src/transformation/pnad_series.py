@@ -80,6 +80,7 @@ def construir_mart(out_path: Path | None = None) -> pd.DataFrame:
         from src.config import MART
         out_path = MART / "pnad_nacional_trimestral_movel.parquet"
     base.to_parquet(out_path, index=False)
+    base.to_csv(out_path.with_suffix(".csv"), index=False)
     return base
 
 
