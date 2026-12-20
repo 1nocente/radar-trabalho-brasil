@@ -5,7 +5,13 @@
 ![Streamlit](https://img.shields.io/badge/app-Streamlit-1f4e79)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1f4e79)](LICENSE)
 
-**[▶ Abrir o app ao vivo](https://radar-trabalho-brasil.streamlit.app)**
+[![Demonstração](https://img.shields.io/badge/demonstra%C3%A7%C3%A3o-site%20ao%20vivo-2e7d32)](https://brasil-trabalho-radar.lovable.app/)
+[![App Streamlit](https://img.shields.io/badge/app-Streamlit%20ao%20vivo-ff4b4b)](https://radar-trabalho-brasil.streamlit.app)
+
+| | Link | O que é |
+|---|---|---|
+| 🌐 **Demonstração** | [brasil-trabalho-radar.lovable.app](https://brasil-trabalho-radar.lovable.app/) | Vitrine web com os resultados do pipeline, pensada para leitura rápida |
+| 📊 **App analítico** | [radar-trabalho-brasil.streamlit.app](https://radar-trabalho-brasil.streamlit.app) | Roda diretamente o código Python deste repositório (`app/app.py`) |
 
 **Observatório de Emprego, Renda e Oportunidades** — plataforma reprodutível que
 responde, com dados públicos oficiais, a uma pergunta simples:
