@@ -5,6 +5,8 @@
 ![Streamlit](https://img.shields.io/badge/app-Streamlit-1f4e79)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-1f4e79)](LICENSE)
 
+**[▶ Abrir o app ao vivo](https://radar-trabalho-brasil.streamlit.app)**
+
 **Observatório de Emprego, Renda e Oportunidades** — plataforma reprodutível que
 responde, com dados públicos oficiais, a uma pergunta simples:
 
