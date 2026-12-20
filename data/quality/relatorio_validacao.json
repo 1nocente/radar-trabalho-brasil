@@ -1,0 +1,105 @@
+{
+  "gerado_em": "2026-12-20T14:25:01-03:00",
+  "total_checagens": 15,
+  "ok": 14,
+  "falhas": [
+    {
+      "checagem": "caged_identidade_saldo",
+      "ok": false,
+      "detalhe": "linhas com |admissoes-desligamentos-saldo|>0: 2025-09 (com_ajustes_ate_competencia) dif=+81; 2026-03 (com_ajustes_ate_competencia) dif=-60000",
+      "n": 82
+    }
+  ],
+  "checagens": [
+    {
+      "checagem": "caged_chave_unica_competencia",
+      "ok": true,
+      "detalhe": "duplicadas=0",
+      "n": 82
+    },
+    {
+      "checagem": "caged_identidade_saldo",
+      "ok": false,
+      "detalhe": "linhas com |admissoes-desligamentos-saldo|>0: 2025-09 (com_ajustes_ate_competencia) dif=+81; 2026-03 (com_ajustes_ate_competencia) dif=-60000",
+      "n": 82
+    },
+    {
+      "checagem": "caged_identidade_saldo_registrada",
+      "ok": true,
+      "detalhe": "a identidade não fecha em todas as competências; os valores são mantidos como publicados pelo MTE e a divergência é reportada aqui (não corrigida)",
+      "n": null
+    },
+    {
+      "checagem": "caged_cobertura_mensal",
+      "ok": true,
+      "detalhe": "faltando=[]",
+      "n": 82
+    },
+    {
+      "checagem": "caged_estoque_ausente_declarado",
+      "ok": true,
+      "detalhe": "estoque ausente em: 2024-01, 2026-01, 2026-05, 2026-08, 2026-09",
+      "n": 5
+    },
+    {
+      "checagem": "caged_salario_ausente_declarado",
+      "ok": true,
+      "detalhe": "salario_admissao ausente em 48 competências (série começa em 2024-01; antes disso o MTE não publica salário mensal no sumário)",
+      "n": 48
+    },
+    {
+      "checagem": "reconciliacao_2024-01",
+      "ok": true,
+      "detalhe": "saldo: 180395 vs oficial 180395; admissoes: 2067817 vs oficial 2067817; desligamentos: 1887422 vs oficial 1887422",
+      "n": null
+    },
+    {
+      "checagem": "reconciliacao_2025-12",
+      "ok": true,
+      "detalhe": "saldo: -618164 vs oficial -618164; admissoes: 1523309 vs oficial 1523309; desligamentos: 2141473 vs oficial 2141473",
+      "n": null
+    },
+    {
+      "checagem": "reconciliacao_2026-10",
+      "ok": true,
+      "detalhe": "saldo: 3271 vs oficial 3271; admissoes: 2107702 vs oficial 2107702; desligamentos: 2104431 vs oficial 2104431; estoque: 48374598 vs oficial 48374598",
+      "n": null
+    },
+    {
+      "checagem": "caged_soma_2025_informativo",
+      "ok": true,
+      "detalhe": "soma dos saldos mensais 2025 = 1256997; acumulado oficial = 1279498; diferença = 22501 (ajustes declarados até dez/2025)",
+      "n": null
+    },
+    {
+      "checagem": "pnad_chave_unica_periodo",
+      "ok": true,
+      "detalhe": "duplicadas=0",
+      "n": 176
+    },
+    {
+      "checagem": "pnad_cobertura_trimestral_movel",
+      "ok": true,
+      "detalhe": "2012-03 a 2026-10, 176 períodos",
+      "n": 176
+    },
+    {
+      "checagem": "pnad_taxa_desocupacao_intervalo",
+      "ok": true,
+      "detalhe": "min=5.1 max=14.9",
+      "n": null
+    },
+    {
+      "checagem": "pnad_ausentes_rendimento_real_rs",
+      "ok": true,
+      "detalhe": "ausentes=0 de 176",
+      "n": 0
+    },
+    {
+      "checagem": "pnad_ausentes_informalidade_pct",
+      "ok": true,
+      "detalhe": "ausentes=45 de 176",
+      "n": 45
+    }
+  ]
+}

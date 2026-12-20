@@ -1,0 +1,75 @@
+{
+  "gerado_em": "2026-12-20",
+  "h1": {
+    "periodo_base": "2024-10",
+    "periodo_atual": "2026-10",
+    "pessoas_ocupadas_mil_base": 101628.0,
+    "pessoas_ocupadas_mil_atual": 103677.0,
+    "var_pessoas_ocupadas_pct": 2.02,
+    "rendimento_real_rs_base": 3588.0,
+    "rendimento_real_rs_atual": 3841.0,
+    "var_rendimento_real_pct": 7.05,
+    "taxa_desocupacao_base": 6.2,
+    "taxa_desocupacao_atual": 5.1,
+    "informalidade_base": 38.9,
+    "informalidade_atual": 37.5,
+    "salario_admissao_nominal_base": 2153.18,
+    "salario_admissao_nominal_atual": 2420.63,
+    "var_salario_admissao_nominal_pct": 12.42,
+    "leitura": "As duas séries não são comparáveis em nível (vínculo × pessoa; nominal × real). A comparação é de direção: pessoas ocupadas, rendimento real e taxa de desocupação se movem em direções distintas, sem proporcionalidade automática."
+  },
+  "h2": {
+    "competencia": "2026-10",
+    "uf_melhor": [
+      {
+        "territorio": "São Paulo",
+        "saldo": 19168
+      }
+    ],
+    "uf_pior": [
+      {
+        "territorio": "Minas Gerais",
+        "saldo": -9843
+      }
+    ],
+    "ufs_positivas": 15,
+    "ufs_negativas": 12,
+    "ufs_total": 27,
+    "grupamento_melhor": [
+      {
+        "grupamento": "Serviços",
+        "saldo": 28289
+      }
+    ],
+    "grupamento_pior": [
+      {
+        "grupamento": "Construção",
+        "saldo": -15486
+      }
+    ]
+  },
+  "h3": {
+    "media_dezembro": -393801.7,
+    "media_fevereiro": 308571.7,
+    "meses_com_media_negativa": [
+      12
+    ],
+    "meses_com_media_positiva": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "leitura": "Dezembro é o único mês com média negativa; fevereiro é o de maior média. Isso indica que parte relevante da variação mensal do saldo é sazonal."
+  },
+  "ultimo_caged": "2026-10",
+  "ultimo_pnad": "2026-10",
+  "taxa_ocupacao_pct_atual": 58.96
+}

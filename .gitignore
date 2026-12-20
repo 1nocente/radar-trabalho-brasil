@@ -1,0 +1,16 @@
+# Brutos volumosos ficam fora do Git (ver README)
+data/raw/pdf/*.xlsx
+data/raw/pdf/*.pdf
+data/raw/pdf/sumarios/*.pdf
+data/staging/pnad_*.json
+data/staging/*.jsonl
+
+# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+{
+ "2024-01": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/janeiro/sumario-executivo_janeiro-de-2024-nova-versao.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_01.pdf"
+ },
+ "2024-02": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/fevereiro/sumario-executivo_fevereiro-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_02.pdf"
+ },
+ "2024-03": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/marco/sumario-executivo_marco-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_03.pdf"
+ },
+ "2024-04": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/abril/sumario-executivo_abril-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_04.pdf"
+ },
+ "2024-05": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/maio/sumario-executivo_maio-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_05.pdf"
+ },
+ "2024-06": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/junho/sumario-executivo-junho-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_06.pdf"
+ },
+ "2024-07": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/julho/sumario-executivo_julho-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_07.pdf"
+ },
+ "2024-08": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/agosto/sumario-executivo_agosto-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_08.pdf"
+ },
+ "2024-09": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/setembro/sumario-executivo_setembro-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_09.pdf"
+ },
+ "2024-10": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/outubro/sumario-executivo_outubro-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_10.pdf"
+ },
+ "2024-11": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/novembro/sumario-executivo_novembro-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_11.pdf"
+ },
+ "2024-12": {
+  "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/novo-caged-2024/dezembro/sumario-executivo_dezembro-de-2024.pdf",
+  "arquivo": "data/raw/pdf/sumarios/2024_12.pdf"
+ }
+}
