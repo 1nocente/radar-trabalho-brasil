@@ -4,9 +4,14 @@ Relatório gerado por `python -m src.validation.validacao` →
 `data/quality/relatorio_validacao.json` (e `data/quality/validacao.csv`).
 
 **Data de execução:** 20/12/2026
-**Total de checagens:** 15 · **OK:** 14 · **Divergência registrada:** 1
+**Total de registros:** 15 · **OK:** 7 · **Divergência registrada:** 1 · **Informativos:** 7
 
 ---
+
+Registros com status `info` apenas documentam cobertura e valores ausentes
+declarados; eles não são contados como checagens aprovadas. Somente registros
+`ok` entram na contagem de OK, e `divergencia` indica uma diferença registrada
+sem correção dos valores publicados.
 
 ## 1. Novo CAGED — série nacional
 
@@ -19,7 +24,7 @@ Relatório gerado por `python -m src.validation.validacao` →
 | Reconciliação 2026-10 (saldo, admissões, desligamentos, estoque) | OK — 3.271 / 2.107.702 / 2.104.431 / 48.374.598 |
 | Identidade `admissões − desligamentos = saldo` | **Divergência registrada** (ver abaixo) |
 | Estoque ausente declarado | 5 competências (2024-01, 2026-01, 2026-05, 2026-08, 2026-09) |
-| Salário de admissão ausente declarado | 46 competências (antes de 2024-01) |
+| Salário de admissão ausente declarado | 48 competências (2020-01 a 2023-12, antes de 2024-01) |
 | Soma dos saldos de 2025 vs. acumulado oficial | diferença de 22.501 (ajustes declarados até dez/2025) |
 
 ### Divergência da identidade saldo

@@ -49,8 +49,13 @@
     ]
   },
   "h3": {
+    "ano_inicio": 2020,
+    "ano_fim": 2025,
+    "n_anos": 6,
     "media_dezembro": -393801.7,
-    "media_fevereiro": 308571.7,
+    "mediana_dezembro": -430585.0,
+    "media_fevereiro": 317446.8,
+    "mediana_fevereiro": 317309.0,
     "meses_com_media_negativa": [
       12
     ],
@@ -67,7 +72,7 @@
       10,
       11
     ],
-    "leitura": "Dezembro é o único mês com média negativa; fevereiro é o de maior média. Isso indica que parte relevante da variação mensal do saldo é sazonal."
+    "leitura": "Nos anos completos de 2020 a 2025 (n=6 por mês), dezembro é o único mês com média negativa; fevereiro é o de maior média. Isso indica que parte relevante da variação mensal do saldo é sazonal."
   },
   "ultimo_caged": "2026-10",
   "ultimo_pnad": "2026-10",

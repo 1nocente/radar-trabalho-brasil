@@ -7,6 +7,7 @@ O resultado é gravado em `data/mart/indicadores_derivados.json` e
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -23,10 +24,23 @@ def carregar():
     return caged, pnad, reg, setor
 
 
+def anos_completos(caged: pd.DataFrame) -> list[int]:
+    """Anos com os 12 meses presentes na série."""
+    meses_por_ano = caged.groupby("ano")["mes"].nunique()
+    return sorted(int(ano) for ano, n_meses in meses_por_ano.items() if n_meses == 12)
+
+
 def sazonalidade(caged: pd.DataFrame) -> pd.DataFrame:
-    """Média e mediana do saldo por mês do calendário (série completa)."""
+    """Média e mediana do saldo por mês, usando apenas anos completos.
+
+    Excluir o ano corrente incompleto evita comparar meses com quantidades
+    diferentes de observações (por exemplo, fevereiro com um ano a mais que
+    dezembro enquanto dezembro ainda não foi publicado).
+    """
+    anos = anos_completos(caged)
+    base = caged[caged["ano"].isin(anos)]
     return (
-        caged.groupby("mes")["saldo"]
+        base.groupby("mes")["saldo"]
         .agg(media="mean", mediana="median", n="count")
         .reset_index()
     )
@@ -89,23 +103,30 @@ def indicadores(caged, pnad, reg, setor) -> dict:
         "grupamento_pior": s.sort_values("saldo").head(1)[["grupamento", "saldo"]].to_dict("records"),
     }
 
-    # H3 — sazonalidade
+    # H3 — sazonalidade (somente anos completos)
+    anos = anos_completos(caged)
     sz = sazonalidade(caged)
     dez = sz[sz["mes"] == 12].iloc[0]
     fev = sz[sz["mes"] == 2].iloc[0]
     h3 = {
+        "ano_inicio": anos[0],
+        "ano_fim": anos[-1],
+        "n_anos": len(anos),
         "media_dezembro": round(float(dez["media"]), 1),
+        "mediana_dezembro": round(float(dez["mediana"]), 1),
         "media_fevereiro": round(float(fev["media"]), 1),
+        "mediana_fevereiro": round(float(fev["mediana"]), 1),
         "meses_com_media_negativa": sz[sz["media"] < 0]["mes"].tolist(),
         "meses_com_media_positiva": sz[sz["media"] > 0]["mes"].tolist(),
         "leitura": (
-            "Dezembro é o único mês com média negativa; fevereiro é o de maior média. "
+            f"Nos anos completos de {anos[0]} a {anos[-1]} (n={len(anos)} por mês), "
+            "dezembro é o único mês com média negativa; fevereiro é o de maior média. "
             "Isso indica que parte relevante da variação mensal do saldo é sazonal."
         ),
     }
 
     return {
-        "gerado_em": "2026-12-20",
+        "gerado_em": date.today().isoformat(),
         "h1": h1,
         "h2": h2,
         "h3": h3,

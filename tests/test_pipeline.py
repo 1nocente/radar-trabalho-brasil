@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import json
+
 import pandas as pd
 import pytest
 
@@ -146,3 +148,47 @@ def test_setorial_cinco_grupamentos(setor):
 
 def test_setorial_sem_duplicata(setor):
     assert not setor.duplicated(subset=["competencia", "grupamento"]).any()
+
+
+# ----------------------------------------------------------------- Correções
+def test_sazonalidade_usa_apenas_anos_completos():
+    from src.analysis.indicadores import sazonalidade
+
+    linhas = [
+        {"ano": 2024, "mes": mes, "saldo": 10 * mes} for mes in range(1, 13)
+    ] + [
+        # Ano incompleto com valores extremos: não pode contaminar as médias.
+        {"ano": 2025, "mes": 1, "saldo": 999_999},
+        {"ano": 2025, "mes": 2, "saldo": 999_999},
+    ]
+    saz = sazonalidade(pd.DataFrame(linhas)).set_index("mes")
+    assert saz.loc[2, "n"] == 1
+    assert saz.loc[2, "media"] == 20
+    assert saz.loc[12, "media"] == 120
+
+
+def test_validacao_separa_informativos_de_resultados(caged, pnad):
+    from src.validation.validacao import validar_caged, validar_pnad
+
+    checks = validar_caged(caged) + validar_pnad(pnad)
+    assert {c["status"] for c in checks} == {"ok", "divergencia", "info"}
+    assert sum(c["status"] == "ok" for c in checks) == 7
+    assert sum(c["status"] == "divergencia" for c in checks) == 1
+    assert sum(c["status"] == "info" for c in checks) == 7
+
+
+def test_relatorio_validacao_tem_esquema_que_o_app_le():
+    rel = json.loads(
+        (ROOT / "data" / "quality" / "relatorio_validacao.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert rel["total_checagens"] == len(rel["checagens"])
+    assert rel["ok"] == sum(c["status"] == "ok" for c in rel["checagens"])
+    assert rel["divergencias"] == sum(
+        c["status"] == "divergencia" for c in rel["checagens"]
+    )
+    assert rel["informativos"] == sum(
+        c["status"] == "info" for c in rel["checagens"]
+    )
+    assert all({"checagem", "ok", "status", "detalhe"} <= c.keys() for c in rel["checagens"])

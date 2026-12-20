@@ -13,6 +13,10 @@
 | 🌐 **Demonstração** | [brasil-trabalho-radar.lovable.app](https://brasil-trabalho-radar.lovable.app/) | Vitrine web com os resultados do pipeline, pensada para leitura rápida |
 | 📊 **App analítico** | [radar-trabalho-brasil.streamlit.app](https://radar-trabalho-brasil.streamlit.app) | Roda diretamente o código Python deste repositório (`app/app.py`) |
 
+> O app Streamlit é a demonstração canônica, porque lê os marts deste repositório.
+> A vitrine no Lovable é um retrato de leitura rápida; em caso de divergência,
+> valem os números do app Streamlit e dos arquivos em `data/mart/`.
+
 **Observatório de Emprego, Renda e Oportunidades** — plataforma reprodutível que
 responde, com dados públicos oficiais, a uma pergunta simples:
 
@@ -46,8 +50,10 @@ proporção.
 Melhor UF: São Paulo (+19.168 vínculos); pior: Minas Gerais (−9.843).
 Melhor grupamento: Serviços (+28.289); pior: Construção (−15.486).
 
-**Sazonalidade (2020–2026):** dezembro é o único mês com saldo médio negativo
-(−393.802); fevereiro tem a maior média (+308.572).
+**Sazonalidade (anos completos de 2020–2025, n=6 por mês):** dezembro é o único
+mês com saldo médio negativo (−393.802; mediana −430.585); fevereiro tem a maior
+média (+317.447; mediana +317.309). O ano corrente incompleto fica fora para não
+comparar meses com quantidades diferentes de observações.
 
 Os números acima são gerados por `src/analysis/indicadores.py` e ficam em
 `data/mart/indicadores_derivados.json`.
@@ -73,7 +79,7 @@ Os números acima são gerados por `src/analysis/indicadores.py` e ficam em
 | Coleta | `src/ingestion/` — HTTP com registro (URL, data/hora, sha256) |
 | Transformação | `src/transformation/` — marts em Parquet e CSV |
 | Análise | `src/analysis/` — indicadores derivados e sazonalidade |
-| Validação | `src/validation/` — 15 checagens, relatório em JSON/CSV |
+| Validação | `src/validation/` — 15 registros (OK, divergência e informativos), relatório em JSON/CSV |
 | App | `app/app.py` — Streamlit, 3 abas |
 | Testes | `tests/test_pipeline.py` — 18 testes em pytest, rodando no GitHub Actions |
 | Documentação | `docs/` — decisões, fontes, metodologia, qualidade |
@@ -159,8 +165,9 @@ tests/                        testes pytest
 
 ## Validação
 
-15 checagens em `data/quality/relatorio_validacao.json` — 14 OK e **1
-divergência registrada** (não corrigida): a identidade
+15 registros em `data/quality/relatorio_validacao.json` — **7 checagens OK,
+1 divergência registrada** (não corrigida) e **7 registros informativos**
+(cobertura e ausências declaradas, que não contam como aprovação). A identidade
 `admissões − desligamentos = saldo` não fecha em 2025-09 (+81) e em 2026-03
 (−60.000), exatamente como publicado pelo MTE. Ver
 [`docs/QUALIDADE.md`](docs/QUALIDADE.md).

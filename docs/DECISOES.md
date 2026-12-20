@@ -144,8 +144,9 @@ dos marts. O que não existe aparece como indisponível.
 com URL, data/hora em `America/Sao_Paulo`, status, tamanho e `sha256` do
 arquivo.
 
-**Por quê.** Rastreabilidade: cada número da interface pode ser ligado à sua
-fonte, competência e transformação.
+**Por quê.** Rastreabilidade local da coleta: cada arquivo baixado pode ser
+ligado à sua URL, data/hora e hash. O log fica fora do Git, junto dos brutos,
+então um clone novo só passa a tê-lo depois de executar a coleta.
 
 ---
 

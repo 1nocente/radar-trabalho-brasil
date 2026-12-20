@@ -183,9 +183,10 @@ positivo e {h2['ufs_negativas']} negativas (de {h2['ufs_total']}). Melhor UF:
 {h2['grupamento_melhor'][0]['grupamento']} ({h2['grupamento_melhor'][0]['saldo']:+,});
 pior: {h2['grupamento_pior'][0]['grupamento']} ({h2['grupamento_pior'][0]['saldo']:+,}).
 
-**H3 — sazonalidade.** Média do saldo por mês do calendário (2020–2026):
-dezembro {h3['media_dezembro']:+,.0f} (único mês negativo);
-fevereiro {h3['media_fevereiro']:+,.0f} (maior média).
+**H3 — sazonalidade.** Média do saldo por mês do calendário, somente nos anos
+completos de {h3['ano_inicio']} a {h3['ano_fim']} (n={h3['n_anos']} por mês):
+dezembro {h3['media_dezembro']:+,.0f} (mediana {h3['mediana_dezembro']:+,.0f}; único mês negativo);
+fevereiro {h3['media_fevereiro']:+,.0f} (mediana {h3['mediana_fevereiro']:+,.0f}; maior média).
 """
     )
 
@@ -233,17 +234,24 @@ with aba_regional:
     st.plotly_chart(fig, width="stretch")
 
     st.subheader("Sazonalidade do saldo nacional")
+    meses_por_ano = caged.groupby("ano")["mes"].nunique()
+    anos_completos = sorted(int(ano) for ano, n in meses_por_ano.items() if n == 12)
     st.caption(
-        "Média do saldo por mês do calendário, 2020–2025 (exclui 2026, ano incompleto). "
-        "Fonte: Novo CAGED."
+        "Média do saldo por mês do calendário, somente nos anos completos de "
+        f"{anos_completos[0]} a {anos_completos[-1]} (n={len(anos_completos)} por mês; "
+        "o ano corrente incompleto fica fora). Fonte: Novo CAGED."
     )
-    c2 = caged[caged["ano"] <= 2025].copy()
-    saz = c2.groupby("mes", as_index=False)["saldo"].mean()
+    c2 = caged[caged["ano"].isin(anos_completos)].copy()
+    saz = (
+        c2.groupby("mes", as_index=False)["saldo"]
+        .agg(media="mean", mediana="median", n="count")
+    )
     fig = px.bar(
         saz,
         x="mes",
-        y="saldo",
-        labels={"mes": "Mês", "saldo": "Saldo médio (vínculos)"},
+        y="media",
+        hover_data={"mediana": ":,.0f", "n": True},
+        labels={"mes": "Mês", "media": "Saldo médio (vínculos)", "mediana": "Mediana", "n": "Anos"},
     )
     st.plotly_chart(fig, width="stretch")
 
@@ -284,11 +292,22 @@ with aba_metodo:
     )
 
     st.subheader("Qualidade e reconciliação")
-    ok = sum(1 for x in rel.get("checagens", []) if x.get("status") == "OK")
-    falhas = [x for x in rel.get("checagens", []) if x.get("status") != "OK"]
-    st.markdown(f"**{ok} de {len(rel.get('checagens', []))} checagens OK.**")
-    for f in falhas:
-        st.warning(f"{f.get('nome')}: {f.get('detalhe')}")
+    checagens = rel.get("checagens", [])
+
+    def status_checagem(x):
+        # Relatórios antigos não tinham "status"; neles, "ok" era o resultado.
+        return x.get("status") or ("ok" if x.get("ok") else "divergencia")
+
+    ok = sum(1 for x in checagens if status_checagem(x) == "ok")
+    divergencias = [x for x in checagens if status_checagem(x) == "divergencia"]
+    informativos = sum(1 for x in checagens if status_checagem(x) == "info")
+    st.markdown(
+        f"**{ok} checagens OK, {len(divergencias)} divergência registrada e "
+        f"{informativos} registros informativos** "
+        f"({len(checagens)} registros no total; informativos não contam como aprovação)."
+    )
+    for f in divergencias:
+        st.warning(f"{f.get('checagem')}: {f.get('detalhe')}")
     with st.expander("Ver relatório completo"):
         st.json(rel)
 
@@ -309,12 +328,7 @@ with aba_metodo:
     st.subheader("Como reproduzir")
     st.code(
         "pip install -r requirements.txt\n"
-        "python -m src.ingestion.ingest_pnad\n"
-        "python -m src.ingestion.caged_pdf\n"
-        "python -m src.transformation.caged_series\n"
-        "python -m src.transformation.pnad_series\n"
-        "python -m src.transformation.caged_regional\n"
-        "python -m src.validation.validacao\n"
+        "bash scripts/run_pipeline.sh\n"
         "streamlit run app/app.py",
         language="bash",
     )

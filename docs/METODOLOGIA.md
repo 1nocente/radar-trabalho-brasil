@@ -56,7 +56,9 @@ positivos, dezembro negativo). Para não confundir sazonalidade com tendência,
 o app mostra:
 
 - a série mensal bruta;
-- a média do saldo por mês do calendário (2020–2025);
+- a média e a mediana do saldo por mês do calendário, somente nos anos
+  completos (2020–2025 nesta coleta; n=6 observações por mês). O ano corrente
+  incompleto fica fora para que todos os meses tenham o mesmo n;
 - a média móvel de 12 meses.
 
 Nenhum ajuste sazonal é aplicado aos números publicados.

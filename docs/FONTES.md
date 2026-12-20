@@ -1,7 +1,10 @@
 # Fontes de dados
 
-Todas as fontes são públicas e oficiais. Cada série tem competência e data de
-coleta registradas em `data/staging/ingestao_log.jsonl`.
+Todas as fontes são públicas e oficiais. Ao rodar a coleta, cada download é
+registrado localmente em `data/staging/ingestao_log.jsonl` (URL, data/hora,
+tamanho e sha256). Esse log e os arquivos brutos ficam fora do Git; portanto,
+ele comprova a coleta na máquina de quem executou o pipeline, mas não acompanha
+um clone novo do repositório.
 
 ---
 

@@ -1,16 +1,16 @@
-checagem,situacao,detalhe
-caged_chave_unica_competencia,OK,duplicadas=0
-caged_identidade_saldo,REGISTRADA (divergência),linhas com |admissoes-desligamentos-saldo|>0: 2025-09 (com_ajustes_ate_competencia) dif=+81; 2026-03 (com_ajustes_ate_competencia) dif=-60000
-caged_identidade_saldo_registrada,OK,a identidade nÃ£o fecha em todas as competÃªncias; os valores sÃ£o mantidos como publicados pelo MTE e a divergÃªncia Ã© reportada aqui (nÃ£o corrigida)
-caged_cobertura_mensal,OK,faltando=[]
-caged_estoque_ausente_declarado,OK,"estoque ausente em: 2024-01, 2026-01, 2026-05, 2026-08, 2026-09"
-caged_salario_ausente_declarado,OK,salario_admissao ausente em 48 competÃªncias (sÃ©rie comeÃ§a em 2024-01; antes disso o MTE nÃ£o publica salÃ¡rio mensal no sumÃ¡rio)
-reconciliacao_2024-01,OK,saldo: 180395 vs oficial 180395; admissoes: 2067817 vs oficial 2067817; desligamentos: 1887422 vs oficial 1887422
-reconciliacao_2025-12,OK,saldo: -618164 vs oficial -618164; admissoes: 1523309 vs oficial 1523309; desligamentos: 2141473 vs oficial 2141473
-reconciliacao_2026-10,OK,saldo: 3271 vs oficial 3271; admissoes: 2107702 vs oficial 2107702; desligamentos: 2104431 vs oficial 2104431; estoque: 48374598 vs oficial 48374598
-caged_soma_2025_informativo,OK,soma dos saldos mensais 2025 = 1256997; acumulado oficial = 1279498; diferenÃ§a = 22501 (ajustes declarados atÃ© dez/2025)
-pnad_chave_unica_periodo,OK,duplicadas=0
-pnad_cobertura_trimestral_movel,OK,"2012-03 a 2026-10, 176 perÃ­odos"
-pnad_taxa_desocupacao_intervalo,OK,min=5.1 max=14.9
-pnad_ausentes_rendimento_real_rs,OK,ausentes=0 de 176
-pnad_ausentes_informalidade_pct,OK,ausentes=45 de 176
+checagem,ok,status,detalhe,n
+caged_chave_unica_competencia,True,ok,duplicadas=0,82
+caged_identidade_saldo,False,divergencia,linhas com |admissoes-desligamentos-saldo|>0: 2025-09 (com_ajustes_ate_competencia) dif=+81; 2026-03 (com_ajustes_ate_competencia) dif=-60000,82
+caged_identidade_saldo_registrada,True,info,a identidade não fecha em todas as competências; os valores são mantidos como publicados pelo MTE e a divergência é reportada aqui (não corrigida),
+caged_cobertura_mensal,True,ok,faltando=[],82
+caged_estoque_ausente_declarado,True,info,"estoque ausente em: 2024-01, 2026-01, 2026-05, 2026-08, 2026-09",5
+caged_salario_ausente_declarado,True,info,salario_admissao ausente em 48 competências (série começa em 2024-01; antes disso o MTE não publica salário mensal no sumário),48
+reconciliacao_2024-01,True,ok,saldo: 180395 vs oficial 180395; admissoes: 2067817 vs oficial 2067817; desligamentos: 1887422 vs oficial 1887422,
+reconciliacao_2025-12,True,ok,saldo: -618164 vs oficial -618164; admissoes: 1523309 vs oficial 1523309; desligamentos: 2141473 vs oficial 2141473,
+reconciliacao_2026-10,True,ok,saldo: 3271 vs oficial 3271; admissoes: 2107702 vs oficial 2107702; desligamentos: 2104431 vs oficial 2104431; estoque: 48374598 vs oficial 48374598,
+caged_soma_2025_informativo,True,info,soma dos saldos mensais 2025 = 1256997; acumulado oficial = 1279498; diferença = 22501 (ajustes declarados até dez/2025),
+pnad_chave_unica_periodo,True,ok,duplicadas=0,176
+pnad_cobertura_trimestral_movel,True,info,"2012-03 a 2026-10, 176 períodos",176
+pnad_taxa_desocupacao_intervalo,True,ok,min=5.1 max=14.9,
+pnad_ausentes_rendimento_real_rs,True,info,ausentes=0 de 176,0
+pnad_ausentes_informalidade_pct,True,info,ausentes=45 de 176,45
