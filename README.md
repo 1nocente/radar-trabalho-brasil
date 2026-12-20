@@ -81,7 +81,7 @@ Os números acima são gerados por `src/analysis/indicadores.py` e ficam em
 | Análise | `src/analysis/` — indicadores derivados e sazonalidade |
 | Validação | `src/validation/` — 15 registros (OK, divergência e informativos), relatório em JSON/CSV |
 | App | `app/app.py` — Streamlit, 3 abas |
-| Testes | `tests/test_pipeline.py` — 18 testes em pytest, rodando no GitHub Actions |
+| Testes | `tests/test_pipeline.py` — 21 testes em pytest, rodando no GitHub Actions |
 | Documentação | `docs/` — decisões, fontes, metodologia, qualidade |
 
 ## Como rodar
